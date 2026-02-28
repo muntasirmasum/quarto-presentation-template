@@ -1,0 +1,531 @@
+---
+title: "<span style='color: #461D7C;'>Your Presentation Title</span>"
+subtitle: "<span style='color: #461D7C;'>A subtitle that adds context</span>"
+author: "Your Name"
+institute: "Department · University<br><br>[Event Name](https://your-event-url.com)"
+date: "`r Sys.Date()`"
+format:
+  revealjs:
+    theme: ["simple", custom-theme.scss]
+    slide-number: c/t
+    width: 1600
+    height: 900
+    footer: "<a href='https://your-repo-url.com'>Materials</a> &nbsp;|&nbsp; <span id='ctx-resource'></span>"
+    chalkboard:
+      buttons: false
+    preview-links: auto
+    echo: true
+    mouse-wheel: false
+    transition: fade
+    code-block-height: 650px
+    navigation-mode: linear
+    code-overflow: scroll
+    title-slide-attributes:
+      data-background-image: "logo.png"
+      data-background-size: "180px"
+      data-background-position: "top 40px right 40px"
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 10,
+  fig.height = 5,
+  cache = FALSE,
+  tidy = "formatR",
+  tidy.opts = list(width.cutoff = 110)
+)
+
+theme_set(theme_minimal(base_size = 16))
+```
+
+<!-- ======================================================================
+     COMPONENT SHOWCASE
+     This template demonstrates every available component.
+     Delete the examples you don't need and keep the ones you do.
+     ====================================================================== -->
+
+
+<!-- =====================================================================
+     1. HERO TEXT
+     ====================================================================== -->
+
+## {#welcome}
+
+::: {.hero-text}
+A **bold opening statement** that captures attention<br>and sets the stage for your talk.
+:::
+
+. . .
+
+::: {style="text-align: center; font-size: 0.8em; color: #6c757d;"}
+A supporting line that bridges to the next slide.
+:::
+
+
+<!-- =====================================================================
+     2. CARD GRID — Color-coded information cards
+     ====================================================================== -->
+
+## Agenda — Three Cards
+
+<div class="card-grid">
+<div class="card">
+<span class="card__icon">📋</span>
+<h3>Part 1 · 15 min</h3>
+<p>Background & context</p>
+</div>
+<div class="card card--accent">
+<span class="card__icon">💻</span>
+<h3>Part 2 · 30 min</h3>
+<p>Live demonstration</p>
+</div>
+<div class="card card--blue">
+<span class="card__icon">💬</span>
+<h3>Part 3 · 15 min</h3>
+<p>Discussion & Q&A</p>
+</div>
+</div>
+
+## Four Cards with Reveal Fragment
+
+<div class="card-grid">
+<div class="card">
+<p><strong>Card A</strong></p>
+<p style="font-size:0.75em;">Description A</p>
+</div>
+<div class="card">
+<p><strong>Card B</strong></p>
+<p style="font-size:0.75em;">Description B</p>
+</div>
+<div class="card">
+<p><strong>Card C</strong></p>
+<p style="font-size:0.75em;">Description C</p>
+</div>
+<div class="card">
+<p><strong>Card D</strong></p>
+<p style="font-size:0.75em;">Description D</p>
+</div>
+</div>
+
+. . .
+
+::: {style="text-align: center; margin-top: 20px; font-size: 0.85em;"}
+**This text appears on click** — use `. . .` for reveal fragments.
+:::
+
+## Cards with Labels
+
+<div class="card-grid">
+<div class="card card--green">
+<h3>Option A</h3>
+<p>Description here</p>
+<span class="card__label">Recommended</span>
+</div>
+<div class="card card--accent">
+<h3>Option B</h3>
+<p>Description here</p>
+<span class="card__label">Today's focus</span>
+</div>
+<div class="card">
+<h3>Option C</h3>
+<p>Description here</p>
+<span class="card__label">Advanced</span>
+</div>
+</div>
+
+
+<!-- =====================================================================
+     3. TWO-COLUMN SPLIT LAYOUT
+     ====================================================================== -->
+
+## Split Layout — Problem / Solution
+
+<div class="split">
+<div>
+<p style="text-align:center; font-weight:bold; margin-bottom:15px;">The Problem</p>
+<ul>
+<li><del>Pain point one</del></li>
+<li><del>Pain point two</del></li>
+<li><del>Pain point three</del></li>
+</ul>
+</div>
+<div>
+<p style="text-align:center; font-weight:bold; margin-bottom:15px;">The Solution</p>
+
+::: {.incremental}
+- Benefit one
+- Benefit two
+- Benefit three
+:::
+</div>
+</div>
+
+. . .
+
+<div class="callout-box">
+<strong>Key Insight:</strong> A summary statement that ties both columns together.
+</div>
+
+
+<!-- =====================================================================
+     4. CALLOUT BOXES — Three styles
+     ====================================================================== -->
+
+## Callout Boxes
+
+<div class="callout-box">
+<strong>Primary Callout:</strong> Uses the primary brand color. Great for key points, explanations, or summaries.
+</div>
+
+<div class="tip-box">
+<strong>Tip:</strong> Uses the accent color. Perfect for pro tips, best practices, or quick notes.
+</div>
+
+<div class="question-box">
+How would you approach this problem differently?
+</div>
+
+
+<!-- =====================================================================
+     5. TL;DR SLIDE — Full-background with quote
+     ====================================================================== -->
+
+## {data-background-color="#461D7C"}
+
+::: {style="text-align: center; margin-top: 15%;"}
+[TL;DR]{style="font-size: 1.2em; color: #EAAA00; font-weight: bold; letter-spacing: 3px;"}
+
+[*"A memorable one-liner<br>that captures the key idea."*]{style="font-size: 1.5em; color: white; font-family: 'Playfair Display', serif;"}
+:::
+
+
+<!-- =====================================================================
+     6. SECTION DIVIDERS — Two styles
+     ====================================================================== -->
+
+## Dark Divider {.section-divider data-background-color="#461D7C"}
+
+::: {style="text-align: center;"}
+[White text on primary background]{style="color: rgba(255,255,255,0.7); font-size: 0.9em;"}
+:::
+
+## Gold Divider {.section-divider-alt data-background-color="#EAAA00"}
+
+::: {style="text-align: center;"}
+[Primary text on gold background]{style="color: #461D7C; font-size: 0.9em;"}
+:::
+
+
+<!-- =====================================================================
+     7. PILL BUTTONS — Navigation links
+     ====================================================================== -->
+
+## Navigation Buttons
+
+::: {style="text-align: center; margin-top: 30px;"}
+[Section A](#welcome){.pill-btn} [Section B](#welcome){.pill-btn} [Section C](#welcome){.pill-btn}
+:::
+
+
+<!-- =====================================================================
+     8. CHAT BUBBLE — Conversation mockup
+     ====================================================================== -->
+
+## Chat Bubble
+
+<div class="split">
+<div>
+
+**A conversational interaction:**
+
+1. User asks a question
+2. Assistant provides an answer
+3. User follows up
+
+</div>
+<div>
+
+<div class="chat-bubble">
+👤 "I have a question about this output."
+
+🤖 "Here's what the output means: the coefficient tells you..."
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================================
+     9. TAKEAWAY BOXES — Full-width and sidebar
+     ====================================================================== -->
+
+## Takeaway — Full Width
+
+<div class="takeaway">
+<strong>Takeaway:</strong> A key finding or conclusion displayed prominently with a gradient background and gold emphasis.
+</div>
+
+## Takeaway — Sidebar (with columns)
+
+:::: {.columns}
+::: {.column width="70%"}
+
+Your main content goes here — a chart, code output, table, or image.
+
+This column takes 70% of the width.
+
+:::
+::: {.column width="28%"}
+<div class="takeaway-side">
+<strong>Takeaway</strong> The sidebar summarizes the key insight from the main content. It uses a vertical gradient and fills the full column height.
+</div>
+:::
+::::
+
+
+<!-- =====================================================================
+     10. CODE BLOCKS — With line highlighting
+     ====================================================================== -->
+
+## Code with Line Highlighting {auto-animate=true}
+
+Use `code-line-numbers` to walk through code step by step:
+
+```{.r code-line-numbers="|1-2|3-5|6-8"}
+# Step 1: Load and filter data
+data <- read_csv("mydata.csv") %>%
+  filter(age >= 18, age <= 65) %>%
+  select(id, age, outcome, exposure) %>%
+  drop_na() %>%
+  mutate(
+    exposure_cat = cut(exposure, breaks = 3),
+    log_outcome = log(outcome)
+  )
+```
+
+<div class="tip-box">
+<strong>Tip:</strong> Pipe-separated ranges highlight sequentially on click: <code>"|1-2|3-5|6-8"</code>
+</div>
+
+
+## Live R Code {auto-animate=true}
+
+```{r}
+#| echo: true
+#| tidy: false
+
+# This code runs live during rendering
+summary(mtcars[, c("mpg", "cyl", "wt")])
+```
+
+
+<!-- =====================================================================
+     11. INCREMENTAL LISTS
+     ====================================================================== -->
+
+## Incremental Reveal
+
+::: {.incremental}
+- First point appears
+- Second point appears on click
+- Third point appears on click
+- Fourth point appears on click
+:::
+
+
+<!-- =====================================================================
+     12. SPLIT WITH CODE AND OUTPUT
+     ====================================================================== -->
+
+## Split: Code + Explanation
+
+<div class="split">
+<div>
+
+```r
+model <- lm(mpg ~ wt + cyl, data = mtcars)
+summary(model)
+```
+
+<div class="tip-box">
+<strong>Note:</strong> Use `tidy: false` for chunks with inline comments and pipes.
+</div>
+
+</div>
+<div>
+
+**What this does:**
+
+- Fits a linear regression
+- `mpg` is the outcome
+- `wt` and `cyl` are predictors
+- `summary()` shows coefficients, p-values, R²
+
+</div>
+</div>
+
+
+<!-- =====================================================================
+     13. SPLIT WITH IMAGES (Bug/Fix pattern)
+     ====================================================================== -->
+
+## Split: Before / After
+
+<div class="split">
+<div style="flex: 1;">
+
+**Before:**
+
+<!-- Replace with your image -->
+<!-- ![](error.png){style="border: 2px solid #e74c3c; border-radius: 8px; box-shadow: 0 4px 12px rgba(231,76,60,0.25);" width="100%"} -->
+
+::: {style="text-align: center; padding: 40px; background: #fff0f0; border: 2px solid #e74c3c; border-radius: 8px;"}
+❌ Error state placeholder
+:::
+
+</div>
+<div style="flex: 1.4;">
+
+**After:**
+
+<!-- Replace with your image -->
+<!-- ![](fix.png){style="border: 2px solid #27ae60; border-radius: 8px; box-shadow: 0 4px 12px rgba(39,174,96,0.25);" width="100%"} -->
+
+::: {style="text-align: center; padding: 40px; background: #f0fff0; border: 2px solid #27ae60; border-radius: 8px;"}
+✅ Fixed state placeholder
+:::
+
+</div>
+</div>
+
+
+<!-- =====================================================================
+     14. NUMBERED DISCUSSION ITEMS
+     ====================================================================== -->
+
+## Discussion
+
+<div class="split">
+<div>
+
+**Key takeaways:**
+
+::: {.incremental}
+- Finding one
+- Finding two
+- Finding three
+:::
+
+</div>
+<div>
+
+**Let's discuss:**
+
+<ul style="list-style: none; padding-left: 0; line-height: 2.2;">
+<li style="font-size: 0.88em;"><span style="background: #461D7C; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8em; margin-right: 6px;">1</span> Your first discussion question?</li>
+<li style="font-size: 0.88em;"><span style="background: #EAAA00; color: #461D7C; padding: 3px 10px; border-radius: 15px; font-size: 0.8em; margin-right: 6px;">2</span> Your second discussion question?</li>
+<li style="font-size: 0.88em;"><span style="background: #461D7C; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8em; margin-right: 6px;">3</span> Your third discussion question?</li>
+</ul>
+
+</div>
+</div>
+
+
+<!-- =====================================================================
+     15. RESOURCES SLIDE
+     ====================================================================== -->
+
+## Resources {#resources}
+
+::: {.medium}
+**Workshop Materials**
+
+- **GitHub:** [github.com/user/repo](https://github.com/user/repo) — All slides, code & guides
+- **Live Slides:** [user.github.io/repo](https://user.github.io/repo/)
+
+**Tools & Resources**
+
+- [Quarto](https://quarto.org) · [R for Data Science](https://r4ds.hadley.nz/) · [ggplot2](https://ggplot2.tidyverse.org/)
+:::
+
+
+<!-- =====================================================================
+     16. THANK YOU SLIDE
+     ====================================================================== -->
+
+## Thank You!
+
+<br>
+
+::: {style="text-align: center; font-size: 1.2em; font-family: 'Playfair Display', serif; color: #461D7C;"}
+Questions?
+:::
+
+<br>
+
+::: {style="text-align: center;"}
+**Your Name, Degree**
+
+Department Name
+
+University Name
+:::
+
+<br>
+
+::: {style="text-align: center; font-size: 1.2em;"}
+📧 [you@university.edu](mailto:you@university.edu)
+:::
+
+
+<!-- =====================================================================
+     17. DYNAMIC FOOTER (JavaScript)
+     Maps slide IDs to contextual resource links in the footer.
+     Customize the `resources` object with your own sections and URLs.
+     ====================================================================== -->
+
+```{=html}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Map slide IDs to footer resource links
+  const resources = {
+    welcome:   { text: 'Event Page',      url: 'https://your-event.com' },
+    resources: { text: 'GitHub Repo',     url: 'https://github.com/user/repo' }
+    // Add more mappings: 'slide-id': { text: 'Label', url: 'https://...' }
+  };
+
+  const defaultResource = { text: 'Your Default Link', url: 'https://your-site.com' };
+
+  function findCurrentSection(slide) {
+    if (slide.id && resources[slide.id]) return slide.id;
+    let el = slide;
+    while (el) {
+      if (el.id && resources[el.id]) return el.id;
+      el = el.previousElementSibling;
+    }
+    return null;
+  }
+
+  function updateFooter() {
+    const span = document.getElementById('ctx-resource');
+    if (!span) return;
+    const currentSlide = Reveal.getCurrentSlide();
+    if (!currentSlide) return;
+    const section = findCurrentSection(currentSlide);
+    const res = (section && resources[section]) ? resources[section] : defaultResource;
+    span.innerHTML = '<a href="' + res.url + '" target="_blank" style="text-decoration:none;">' + res.text + '</a>';
+  }
+
+  Reveal.on('slidechanged', updateFooter);
+  Reveal.on('ready', updateFooter);
+});
+</script>
+```
